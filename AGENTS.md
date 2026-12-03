@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Preserve the source classroom/assessment/submission entities and positional question IDs; freeze published content so existing answers cannot be reinterpreted.
+- Keep private reads and writes behind Cloud RLS and authenticated server functions; use a separate protected role table and one-time verified onboarding.
+- Keep public fictional demos separate from application records and use the same review view; demo edits are ephemeral and cannot release real feedback.
+- Preserve deterministic equation checks and optional Anthropic rewording; ELA automation is sample-only so arbitrary literary interpretations remain teacher-reviewed.
+- Define shared page metadata and semantic design tokens centrally while giving each content route a distinct title and description.

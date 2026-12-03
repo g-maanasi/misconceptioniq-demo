@@ -15,6 +15,20 @@
       "when": 1796324253268,
       "tag": "0001_atomic_analysis_and_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796325017773,
+      "tag": "0002_preserve_lesson_library_and_evidence_links",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796325493607,
+      "tag": "0003_preserve_private_retention_operation",
+      "breakpoints": true
     }
   ]
 }

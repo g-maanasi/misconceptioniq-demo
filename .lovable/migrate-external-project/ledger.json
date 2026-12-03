@@ -4,107 +4,114 @@
     {
       "capability": "Application code and existing routes",
       "source": "Next.js application with public, authentication, teacher, and student routes",
-      "outcome": "Recreate on the current TanStack Start application while preserving route intent and working math behavior",
-      "status": "in_progress",
-      "next_action": "Complete source call-site review and implement the updated application"
+      "outcome": "Public/auth/teacher/student routes recreated on TanStack Start; original lesson IDs and entities preserved.",
+      "status": "implemented",
+      "next_action": "Import original records and perform a production cutover check."
     },
     {
       "capability": "Public website and subject switcher",
       "source": "Public homepage and shared public components",
-      "outcome": "Update for grades 6–12 Math and ELA with accessible Math/ELA examples",
-      "status": "in_progress",
-      "next_action": "Build and verify keyboard and mobile behavior"
+      "outcome": "Updated supplied copy and keyboard/mobile subject examples.",
+      "status": "verified",
+      "next_action": "None for requested public update."
     },
     {
       "capability": "Database schema",
       "source": "Three SQL migrations covering schools, profiles, classrooms, assessments, submissions, analysis, feedback, and lessons",
-      "outcome": "migrate",
-      "status": "pending",
-      "next_action": "Apply an equivalent Lovable Cloud schema with subject, grade, ELA fields, grants, and RLS"
+      "outcome": "migrate: Cloud schema, grants, RLS, role boundaries, atomic analysis, and evidence guards applied.",
+      "status": "verified",
+      "next_action": "Original data import pending exports."
     },
     {
       "capability": "Existing application records",
       "source": "No record export was included in the archive",
-      "outcome": "migrate",
+      "outcome": "migrate: no original record exports supplied; only fictional demos persist.",
       "status": "pending",
-      "next_action": "Request filtered CSV or JSON exports after the preview; seed only the two requested fictional demos"
+      "next_action": "Attach per-table CSV or JSON exports."
     },
     {
       "capability": "Authentication and existing user identities",
       "source": "Email/password authentication and callback route; no user export was included",
-      "outcome": "migrate",
+      "outcome": "migrate: new-account onboarding verified with temporary users; original identity mapping and first-login linking remain pending.",
       "status": "pending",
-      "next_action": "Implement Lovable authentication and request original user IDs and email addresses for a verified first-login mapping"
+      "next_action": "Attach original IDs/emails/profile/role/membership exports; verify email ownership and new password setup before linking data."
     },
     {
       "capability": "Authorization and private feedback",
       "source": "Teacher/student role checks and row-level security policies",
-      "outcome": "migrate",
-      "status": "in_progress",
-      "next_action": "Recreate role boundaries and verify draft feedback remains private until approved and shared"
+      "outcome": "Draft/unshared feedback is private; actual two-student readback, share, and withdrawal verified.",
+      "status": "verified",
+      "next_action": "Repeat isolation checks after importing original users."
     },
     {
       "capability": "Math analysis and feedback review",
       "source": "Deterministic math engine, analysis runner, teacher feedback editor, and unit tests",
-      "outcome": "Preserve equation checks and add work-step evidence plus teacher review for ambiguous final-only answers",
-      "status": "in_progress",
-      "next_action": "Port and extend the analysis rules with focused tests"
+      "outcome": "Equation checks preserved and shown-step evidence required; ambiguous final-only work flagged.",
+      "status": "verified",
+      "next_action": "None for supported equation scope."
     },
     {
       "capability": "ELA sample analysis",
       "source": "New requirement in the uploaded brief",
-      "outcome": "Add clearly labeled sample analysis for the seeded Grade 10 ELA responses and ambiguous-response review states",
-      "status": "pending",
-      "next_action": "Implement without implying general-purpose automated ELA analysis"
+      "outcome": "Grade 10 fictional sample patterns, distinct feedback, ambiguous review, and reteach verified.",
+      "status": "verified",
+      "next_action": "General ELA automation intentionally not claimed."
     },
     {
       "capability": "Lesson library and student learning views",
       "source": "Lesson, recommendation, assignment, progress, feedback, and learning-gap routes",
-      "outcome": "Preserve the production route capabilities in the migrated app",
-      "status": "pending",
-      "next_action": "Recreate the routes after source call-site review"
+      "outcome": "Original lesson content/IDs and saved progress restored; assigned lesson completion verified in Cloud.",
+      "status": "verified",
+      "next_action": "Repeat with imported lesson progress."
     },
     {
       "capability": "CSV exports",
       "source": "CSV helper and teacher workflow references",
-      "outcome": "Preserve compatible export behavior",
-      "status": "pending",
-      "next_action": "Identify export call sites and verify a representative download"
+      "outcome": "Source call-site review found Next.js CSV import, not a production export interface. Import retained and parser tested.",
+      "status": "not_applicable",
+      "next_action": "Bulk existing-record exports must come from original database service."
     },
     {
       "capability": "External AI provider",
       "source": "AI provider and runner modules; no credential export included",
-      "outcome": "Replace app-internal analysis calls with supported Lovable Cloud server functionality where needed",
+      "outcome": "Optional Anthropic provider preserved in server-only module; validation and mocked fallback tested.",
       "status": "pending",
-      "next_action": "Inspect provider call sites before deciding whether live AI is required beyond the labeled ELA sample"
+      "next_action": "Secure AI_API_KEY and AI_MODEL configuration required for live provider verification."
     },
     {
       "capability": "Uploaded files and storage",
       "source": "No storage capability detected by initial archive inspection",
-      "outcome": "pending_call_site_review",
-      "status": "pending",
-      "next_action": "Confirm whether any storage or uploaded-file behavior exists"
+      "outcome": "Call-site review confirmed no uploaded-object storage capability in source Next.js app.",
+      "status": "not_applicable",
+      "next_action": "None."
     },
     {
       "capability": "Public endpoints, callbacks, webhooks, and schedules",
       "source": "Authentication callback detected; no other endpoints or schedules detected initially",
-      "outcome": "Replace the auth callback and preserve any additional callers found during call-site review",
-      "status": "in_progress",
-      "next_action": "Confirm endpoint inventory and test supported callback behavior"
+      "outcome": "Auth callback and private retention maintenance function preserved; no deployed non-auth webhook or schedule detected. Retention operation is tested; scheduling remains inactive.",
+      "status": "pending",
+      "next_action": "Verify email callback/recovery and review retention/cutover setup before real student use."
     },
     {
       "capability": "Secrets and runtime configuration",
       "source": "Public backend URL and publishable key variable names only; no secret values included",
-      "outcome": "Use generated Lovable Cloud configuration; no old auth keys are needed",
-      "status": "in_progress",
-      "next_action": "Keep runtime configuration server-only where required and request no replaced-auth credentials"
+      "outcome": "Generated Cloud configuration used; replaced-auth secrets not requested. Optional Anthropic configuration absent.",
+      "status": "implemented",
+      "next_action": "Use secure form for optional existing AI provider before live testing."
     },
     {
       "capability": "Cutover and verification",
       "source": "Existing production behavior described by source and release documentation",
-      "outcome": "Verify public, teacher, student, privacy, and demo flows in the recreated app",
+      "outcome": "41 focused tests, latest build OK, both demos, mobile keyboard, and signed-in teacher/student central flows verified. Temporary rows removed.",
       "status": "pending",
-      "next_action": "Run focused tests and browser verification; existing records and identities remain pending their exports"
+      "next_action": "Original records/users, live email/social/provider checks, and institutional cutover remain pending."
     }
-  ]
+  ],
+  "verification": {
+    "test_count": 41,
+    "browser": "both demos and real temporary teacher/student flows verified",
+    "original_records": "absent; legacy fixture verified, original assignment not verified",
+    "temporary_records": "removed",
+    "migration_complete": false
+  }
 }

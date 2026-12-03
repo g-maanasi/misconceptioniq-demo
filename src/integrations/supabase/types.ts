@@ -603,6 +603,8 @@ export type Database = {
         Row: {
           content: NonNullable<Json>
           family: string
+          grade_max: number
+          grade_min: number
           id: string
           minutes: number
           objective: string
@@ -613,6 +615,8 @@ export type Database = {
         Insert: {
           content: NonNullable<Json>
           family: string
+          grade_max?: number
+          grade_min?: number
           id: string
           minutes?: number
           objective: string
@@ -622,6 +626,8 @@ export type Database = {
         Update: {
           content?: NonNullable<Json>
           family?: string
+          grade_max?: number
+          grade_min?: number
           id?: string
           minutes?: number
           objective?: string
@@ -933,6 +939,10 @@ export type Database = {
       owns_assessment: { Args: { a: string }; Returns: boolean }
       owns_classroom: { Args: { c: string }; Returns: boolean }
       owns_cluster: { Args: { cl: string }; Returns: boolean }
+      purge_expired_submissions: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       submit_assessment: {
         Args: { p_answers: Json; p_assessment: string; p_work: Json }
         Returns: string

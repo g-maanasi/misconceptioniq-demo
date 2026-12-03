@@ -1,0 +1,110 @@
+{
+  "source": "Uploaded MisconceptionIQ_final.zip / misconceptioniq-nextjs.zip",
+  "capabilities": [
+    {
+      "capability": "Application code and existing routes",
+      "source": "Next.js application with public, authentication, teacher, and student routes",
+      "outcome": "Recreate on the current TanStack Start application while preserving route intent and working math behavior",
+      "status": "in_progress",
+      "next_action": "Complete source call-site review and implement the updated application"
+    },
+    {
+      "capability": "Public website and subject switcher",
+      "source": "Public homepage and shared public components",
+      "outcome": "Update for grades 6–12 Math and ELA with accessible Math/ELA examples",
+      "status": "in_progress",
+      "next_action": "Build and verify keyboard and mobile behavior"
+    },
+    {
+      "capability": "Database schema",
+      "source": "Three SQL migrations covering schools, profiles, classrooms, assessments, submissions, analysis, feedback, and lessons",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Apply an equivalent Lovable Cloud schema with subject, grade, ELA fields, grants, and RLS"
+    },
+    {
+      "capability": "Existing application records",
+      "source": "No record export was included in the archive",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Request filtered CSV or JSON exports after the preview; seed only the two requested fictional demos"
+    },
+    {
+      "capability": "Authentication and existing user identities",
+      "source": "Email/password authentication and callback route; no user export was included",
+      "outcome": "migrate",
+      "status": "pending",
+      "next_action": "Implement Lovable authentication and request original user IDs and email addresses for a verified first-login mapping"
+    },
+    {
+      "capability": "Authorization and private feedback",
+      "source": "Teacher/student role checks and row-level security policies",
+      "outcome": "migrate",
+      "status": "in_progress",
+      "next_action": "Recreate role boundaries and verify draft feedback remains private until approved and shared"
+    },
+    {
+      "capability": "Math analysis and feedback review",
+      "source": "Deterministic math engine, analysis runner, teacher feedback editor, and unit tests",
+      "outcome": "Preserve equation checks and add work-step evidence plus teacher review for ambiguous final-only answers",
+      "status": "in_progress",
+      "next_action": "Port and extend the analysis rules with focused tests"
+    },
+    {
+      "capability": "ELA sample analysis",
+      "source": "New requirement in the uploaded brief",
+      "outcome": "Add clearly labeled sample analysis for the seeded Grade 10 ELA responses and ambiguous-response review states",
+      "status": "pending",
+      "next_action": "Implement without implying general-purpose automated ELA analysis"
+    },
+    {
+      "capability": "Lesson library and student learning views",
+      "source": "Lesson, recommendation, assignment, progress, feedback, and learning-gap routes",
+      "outcome": "Preserve the production route capabilities in the migrated app",
+      "status": "pending",
+      "next_action": "Recreate the routes after source call-site review"
+    },
+    {
+      "capability": "CSV exports",
+      "source": "CSV helper and teacher workflow references",
+      "outcome": "Preserve compatible export behavior",
+      "status": "pending",
+      "next_action": "Identify export call sites and verify a representative download"
+    },
+    {
+      "capability": "External AI provider",
+      "source": "AI provider and runner modules; no credential export included",
+      "outcome": "Replace app-internal analysis calls with supported Lovable Cloud server functionality where needed",
+      "status": "pending",
+      "next_action": "Inspect provider call sites before deciding whether live AI is required beyond the labeled ELA sample"
+    },
+    {
+      "capability": "Uploaded files and storage",
+      "source": "No storage capability detected by initial archive inspection",
+      "outcome": "pending_call_site_review",
+      "status": "pending",
+      "next_action": "Confirm whether any storage or uploaded-file behavior exists"
+    },
+    {
+      "capability": "Public endpoints, callbacks, webhooks, and schedules",
+      "source": "Authentication callback detected; no other endpoints or schedules detected initially",
+      "outcome": "Replace the auth callback and preserve any additional callers found during call-site review",
+      "status": "in_progress",
+      "next_action": "Confirm endpoint inventory and test supported callback behavior"
+    },
+    {
+      "capability": "Secrets and runtime configuration",
+      "source": "Public backend URL and publishable key variable names only; no secret values included",
+      "outcome": "Use generated Lovable Cloud configuration; no old auth keys are needed",
+      "status": "in_progress",
+      "next_action": "Keep runtime configuration server-only where required and request no replaced-auth credentials"
+    },
+    {
+      "capability": "Cutover and verification",
+      "source": "Existing production behavior described by source and release documentation",
+      "outcome": "Verify public, teacher, student, privacy, and demo flows in the recreated app",
+      "status": "pending",
+      "next_action": "Run focused tests and browser verification; existing records and identities remain pending their exports"
+    }
+  ]
+}

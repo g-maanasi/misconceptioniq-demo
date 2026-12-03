@@ -11,6 +11,7 @@
 - [x] Document existing-record/user export handoff and remaining limitations
 
 ## External dependencies
+- [x] Create and verify a persistent example teacher login with one fictional classroom, six students, three assignments, and twelve sample responses.
 - [ ] Import original records and user identities — blocked by missing CSV/JSON exports.
 - [ ] Verify original-user email/password access and original assignment readback — blocked by missing exports/user interaction.
 - [ ] Verify optional Anthropic live provider — blocked by secure API key/model configuration.

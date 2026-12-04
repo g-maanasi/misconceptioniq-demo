@@ -24,6 +24,16 @@ beforeAll(async () => {
   await db.exec(
     `CREATE ROLE anon NOLOGIN;CREATE ROLE authenticated NOLOGIN;CREATE ROLE service_role NOLOGIN BYPASSRLS;CREATE SCHEMA auth;CREATE TABLE auth.users(id uuid PRIMARY KEY,email text UNIQUE,raw_user_meta_data jsonb NOT NULL DEFAULT '{}',email_confirmed_at timestamptz);CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS $$ SELECT nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;GRANT USAGE ON SCHEMA public,auth TO anon,authenticated,service_role;GRANT EXECUTE ON FUNCTION auth.uid() TO anon,authenticated,service_role;`,
   );
+  // Supabase provides these storage primitives before application migrations run.
+  await db.exec(`
+    CREATE SCHEMA storage;
+    CREATE TABLE storage.objects(bucket_id text NOT NULL, name text NOT NULL);
+    ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+    CREATE FUNCTION storage.foldername(name text) RETURNS text[] LANGUAGE sql IMMUTABLE AS
+      $$ SELECT string_to_array(name, '/') $$;
+    GRANT USAGE ON SCHEMA storage TO authenticated;
+    GRANT SELECT, INSERT, DELETE ON storage.objects TO authenticated;
+  `);
   for (const f of readdirSync("drizzle/migrations")
     .filter((f) => f.endsWith(".sql"))
     .sort())
@@ -244,3 +254,98 @@ it("retention removes expired responses and their derived evidence together", as
       .rows,
   ).toHaveLength(0);
 });
+
+it.each([
+  [
+    "Math",
+    "negative_distribution",
+    "-2x + 3 = 8\nx = -2.5",
+    "Distribute the negative factor to both terms.",
+  ],
+  [
+    "English Language Arts",
+    "textual_evidence",
+    "The charecter is nervous. “I cannot stay.”",
+    "Explain how the quotation supports the claim.",
+  ],
+])(
+  "saves %s image feedback privately without replacing submitted work",
+  async (subject, family, corrected, body) => {
+    const assignment = await asUser(
+      teacher,
+      "INSERT INTO public.assessments(classroom_id,title,grade,subject) VALUES($1,'Image feedback',7,$2) RETURNING id",
+      [classId, subject],
+    );
+    const imageAssessmentId = assignment.rows[0]?.["id"];
+    const english = subject === "English Language Arts";
+    await asUser(
+      teacher,
+      "INSERT INTO public.assessment_questions(assessment_id,position,type,prompt) VALUES($1,0,$2,$3)",
+      [
+        imageAssessmentId,
+        english ? "explain" : "math",
+        english ? "Explain the speaker's motive." : "-2(x + 3) = 8",
+      ],
+    );
+    await asUser(teacher, "UPDATE public.assessments SET status='published' WHERE id=$1", [
+      imageAssessmentId,
+    ]);
+    await asUser(student, "SELECT public.submit_assessment($1,$2,$3)", [
+      imageAssessmentId,
+      JSON.stringify(["Original student response"]),
+      JSON.stringify(["Original steps"]),
+    ]);
+    const before = await asUser(
+      teacher,
+      "SELECT answers, work FROM public.submissions WHERE assessment_id=$1",
+      [imageAssessmentId],
+    );
+    const path = `${teacher}/${family}.png`;
+    await asUser(teacher, "INSERT INTO storage.objects(bucket_id,name) VALUES('student-work',$1)", [
+      path,
+    ]);
+    const image = await asUser(
+      teacher,
+      `
+    INSERT INTO public.work_images(owner_id,assessment_id,student_id,question_position,storage_path,transcription)
+    VALUES($1,$2,$3,0,$4,'[illegible]') RETURNING id`,
+      [teacher, imageAssessmentId, student, path],
+    );
+    const id = image.rows[0]?.["id"];
+    const grade = await asUser(
+      teacher,
+      "SELECT public.save_work_image_grade($1,$2,$3,'Practice the next step',$4,$4) AS id",
+      [id, corrected, body, family],
+    );
+    const savedFeedback = grade.rows[0]?.["id"];
+    const saved = await asUser(
+      teacher,
+      `
+    SELECT w.transcription,w.confirmed_text,f.body,f.status,c.family
+    FROM public.work_images w JOIN public.feedback f ON f.id=w.feedback_id
+    JOIN public.misconception_clusters c ON c.id=f.cluster_id WHERE w.id=$1`,
+      [id],
+    );
+    expect(saved.rows).toEqual([
+      { transcription: "[illegible]", confirmed_text: corrected, body, status: "draft", family },
+    ]);
+    expect(
+      (await asUser(student, "SELECT id FROM public.feedback WHERE id=$1", [savedFeedback])).rows,
+    ).toEqual([]);
+    expect(
+      (await asUser(student, "SELECT id FROM public.work_images WHERE id=$1", [id])).rows,
+    ).toEqual([]);
+    expect(
+      (await asUser(student, "SELECT name FROM storage.objects WHERE name=$1", [path])).rows,
+    ).toEqual([]);
+    expect(
+      (
+        await asUser(
+          teacher,
+          "SELECT answers, work FROM public.submissions WHERE assessment_id=$1",
+          [imageAssessmentId],
+        )
+      ).rows,
+    ).toEqual(before.rows);
+  },
+);

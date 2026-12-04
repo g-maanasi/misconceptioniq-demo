@@ -244,7 +244,7 @@ export function AssignmentReview({
               </div>
             ))}
           </section>
-          {!a.demo && w && <WorkImageGrading assignment={a} workspace={w} />}
+          {!a.demo && w && <WorkImageGrading key={a.id} assignment={a} workspace={w} />}
           <div className="section-title">
             <h2>Student responses</h2>
             <Tag tone="blue">{a.demo ? "Fictional students" : "Submitted work"}</Tag>

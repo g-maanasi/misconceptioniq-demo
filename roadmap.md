@@ -11,7 +11,7 @@
 - [x] Document existing-record/user export handoff and remaining limitations
 
 ## Video recommendations and image grading
-- [ ] Add real YouTube recommendations with preview and add-to-lesson controls
+- [ ] Add real scraped YouTube recommendations with preview and add-to-lesson controls (no YouTube API key)
 - [ ] Add private student-work image uploads and vision transcription with editable text
 - [ ] Route confirmed transcriptions through existing grading and feedback storage
 - [ ] Test handwritten Math and English flows, including corrections and recommendations

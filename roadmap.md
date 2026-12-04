@@ -10,6 +10,12 @@
 - [x] Run focused tests and verify desktop/mobile, keyboard, demos, and legacy assignments
 - [x] Document existing-record/user export handoff and remaining limitations
 
+## Video recommendations and image grading
+- [ ] Add real YouTube recommendations with preview and add-to-lesson controls
+- [ ] Add private student-work image uploads and vision transcription with editable text
+- [ ] Route confirmed transcriptions through existing grading and feedback storage
+- [ ] Test handwritten Math and English flows, including corrections and recommendations
+
 ## External dependencies
 - [x] Create and verify a persistent example teacher login with one fictional classroom, six students, three assignments, and twelve sample responses.
 - [ ] Import original records and user identities — blocked by missing CSV/JSON exports.

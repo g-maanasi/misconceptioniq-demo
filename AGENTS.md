@@ -35,3 +35,6 @@ use the editor.
 - Keep public fictional demos separate from application records and use the same review view; demo edits are ephemeral and cannot release real feedback.
 - Preserve deterministic equation checks and optional Anthropic rewording; ELA automation is sample-only so arbitrary literary interpretations remain teacher-reviewed.
 - Define shared page metadata and semantic design tokens centrally while giving each content route a distinct title and description.
+- Store corrected image work separately from immutable submissions and save teacher-reviewed grades through the existing cluster/feedback approval boundary, so original answers remain intact.
+- Use managed vision only for verbatim transcription; ELA grading remains teacher-authored against the prompt and rubric.
+- Search generic allowlisted misconception topics through Firecrawl and verify YouTube oEmbed metadata before saving videos, so student data never enters video searches and invented links cannot be added.

@@ -29,6 +29,20 @@
       "when": 1796325493607,
       "tag": "0003_preserve_private_retention_operation",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796343861014,
+      "tag": "0004_private_image_reviews_and_lesson_videos",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796343999409,
+      "tag": "0005_index_private_work_and_videos",
+      "breakpoints": true
     }
   ]
 }

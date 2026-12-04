@@ -1,0 +1,1 @@
+CREATE INDEX work_images_assessment_idx ON public.work_images(assessment_id); CREATE INDEX work_images_student_idx ON public.work_images(student_id); CREATE INDEX work_images_feedback_idx ON public.work_images(feedback_id); CREATE INDEX lesson_videos_lesson_idx ON public.lesson_videos(lesson_id); CREATE INDEX video_searches_cluster_idx ON public.video_searches(cluster_id);

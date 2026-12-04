@@ -599,6 +599,59 @@ export type Database = {
           },
         ]
       }
+      lesson_videos: {
+        Row: {
+          channel: string
+          cluster_id: string
+          explanation: string
+          id: string
+          lesson_id: string
+          title: string
+          video_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel: string
+          cluster_id: string
+          explanation: string
+          id?: string
+          lesson_id: string
+          title: string
+          video_id: string
+        }
+        Update: {
+          channel?: string
+          cluster_id?: string
+          explanation?: string
+          id?: string
+          lesson_id?: string
+          title?: string
+          video_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lesson_videos_cluster_id_fkey"
+            columns: ["cluster_id"]
+            isOneToOne: false
+            referencedRelation: "misconception_clusters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lesson_videos_cluster_id_fkey"
+            columns: ["cluster_id"]
+            isOneToOne: false
+            referencedRelation: "student_learning_gaps"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lesson_videos_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       lessons: {
         Row: {
           content: NonNullable<Json>
@@ -874,6 +927,132 @@ export type Database = {
         }
         Relationships: []
       }
+      video_searches: {
+        Row: {
+          cluster_id: string
+          id: string
+          owner_id: string
+          query: string
+          searched_at: string
+          videos: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          cluster_id: string
+          id?: string
+          owner_id: string
+          query: string
+          searched_at?: string
+          videos?: NonNullable<Json>
+        }
+        Update: {
+          cluster_id?: string
+          id?: string
+          owner_id?: string
+          query?: string
+          searched_at?: string
+          videos?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "video_searches_cluster_id_fkey"
+            columns: ["cluster_id"]
+            isOneToOne: false
+            referencedRelation: "misconception_clusters"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "video_searches_cluster_id_fkey"
+            columns: ["cluster_id"]
+            isOneToOne: false
+            referencedRelation: "student_learning_gaps"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "video_searches_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      work_images: {
+        Row: {
+          assessment_id: string
+          confirmed_text: string | null
+          created_at: string
+          feedback_id: string | null
+          id: string
+          owner_id: string
+          question_position: number
+          storage_path: string
+          student_id: string
+          transcription: string
+        }
+        ComputedFields: never
+        Insert: {
+          assessment_id: string
+          confirmed_text?: string | null
+          created_at?: string
+          feedback_id?: string | null
+          id?: string
+          owner_id: string
+          question_position: number
+          storage_path: string
+          student_id: string
+          transcription?: string
+        }
+        Update: {
+          assessment_id?: string
+          confirmed_text?: string | null
+          created_at?: string
+          feedback_id?: string | null
+          id?: string
+          owner_id?: string
+          question_position?: number
+          storage_path?: string
+          student_id?: string
+          transcription?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "work_images_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "assessments"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_images_assessment_id_fkey"
+            columns: ["assessment_id"]
+            isOneToOne: false
+            referencedRelation: "student_learning_gaps"
+            referencedColumns: ["assessment_id"]
+          },
+          {
+            foreignKeyName: "work_images_feedback_id_fkey"
+            columns: ["feedback_id"]
+            isOneToOne: false
+            referencedRelation: "feedback"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_images_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "work_images_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       student_learning_gaps: {
@@ -942,6 +1121,17 @@ export type Database = {
       purge_expired_submissions: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      save_work_image_grade: {
+        Args: {
+          p_body: string
+          p_family: string
+          p_image: string
+          p_next: string
+          p_text: string
+          p_title: string
+        }
+        Returns: string
       }
       submit_assessment: {
         Args: { p_answers: Json; p_assessment: string; p_work: Json }

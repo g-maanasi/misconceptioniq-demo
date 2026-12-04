@@ -23,6 +23,8 @@ import {
 import { mutateWorkspace, runAssessmentAnalysis, type Workspace } from "@/lib/app.functions";
 import { useServerFn } from "@tanstack/react-start";
 import { useQueryClient } from "@tanstack/react-query";
+import { WorkImageGrading } from "./work-image-grading";
+import { VideoRecommendations } from "./lesson-videos";
 export function AssignmentReview({
   assignment: a,
   workspace: w,
@@ -42,7 +44,8 @@ export function AssignmentReview({
   const computed = useMemo(() => analyzeAssignment(a), [a]);
   const [demoDrafts, setDemoDrafts] = useState(computed.drafts);
   const lastRun = w?.runs.find((r) => r.assessment_id === a.id);
-  const liveClusters = w?.clusters.filter((c) => c.run_id === lastRun?.id) ?? [];
+  const assignmentRuns = w?.runs.filter((r) => r.assessment_id === a.id) ?? [];
+  const liveClusters = w?.clusters.filter((c) => assignmentRuns.some((r) => r.id === c.run_id)) ?? [];
   const liveFeedback =
     w?.feedback.filter((f) => liveClusters.some((c) => c.id === f.cluster_id)) ?? [];
   const drafts: Draft[] = a.demo
@@ -241,6 +244,7 @@ export function AssignmentReview({
               </div>
             ))}
           </section>
+          {!a.demo && w && <WorkImageGrading assignment={a} workspace={w} />}
           <div className="section-title">
             <h2>Student responses</h2>
             <Tag tone="blue">{a.demo ? "Fictional students" : "Submitted work"}</Tag>
@@ -370,7 +374,7 @@ export function AssignmentReview({
                       return (
                         <div className="border-l-2 border-sage pl-4 text-sm" key={id}>
                           <strong>{s?.name}</strong>
-                          <p className="mt-2 leading-6">“{s?.work || s?.answer}”</p>
+                          <p className="mt-2 leading-6 whitespace-pre-wrap">“{(p.members.find((m) => m.studentId === id)?.evidence[0] as { answer?: string } | undefined)?.answer || s?.work || s?.answer}”</p>
                           {p.members
                             .find((m) => m.studentId === id)
                             ?.evidence.map((raw, n) => {
@@ -553,6 +557,7 @@ export function AssignmentReview({
                 </p>
               </div>
             </section>
+            {!a.demo && w && liveClusters.map((c) => <VideoRecommendations key={c.id} clusterId={c.id} workspace={w} />)}
           </>
         ))}
       {a.demo && (

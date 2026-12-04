@@ -15,6 +15,7 @@ import {
 import { PageHeading, Tag, Empty, DemoLinks } from "./primitives";
 import { AssignmentReview, FeedbackEditor } from "./assignment-review";
 import { gradeLabel, type Subject } from "@/lib/miq";
+import { VideoRecommendations, SavedLessonVideos } from "./lesson-videos";
 export function useWorkspace() {
   return useSuspenseQuery(workspaceQuery).data;
 }
@@ -679,12 +680,14 @@ export function LessonsPage() {
         description="A small, focused reteach tied to the work you reviewed."
       />
       {error && <p className="error">{error}</p>}
+      {w.clusters.filter((c) => c.status !== "rejected").map((c) => <VideoRecommendations key={c.id} clusterId={c.id} workspace={w} />)}
       <div className="assignment-grid">
         {w.lessons.map((l) => (
           <article className="assignment-card" key={l.id}>
             <Tag>{l.subject}</Tag>
             <h3>{l.title}</h3>
             <p>{l.objective}</p>
+            <SavedLessonVideos lessonId={l.id} />
             <div className="bottom">
               <span>{l.minutes} minutes</span>
               <BookOpen size={18} />
